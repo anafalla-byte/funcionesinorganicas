@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuimiMaster 9.0 - Nomenclatura Inorgánica</title>
+    <!-- Tailwind CSS para diseño moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f4f8;
+            scroll-behavior: smooth;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-chem {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-chem:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .animate-pop {
+            animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .btn-option:active {
+            transform: scale(0.95);
+        }
+
+        /* Estilo para fórmulas químicas con subíndices */
+        sub {
+            font-size: 0.6em;
+            vertical-align: sub;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+    <!-- Header Navigation -->
+    <header class="bg-indigo-700 text-white shadow-xl p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <h1 class="text-2xl font-extrabold flex items-center gap-2">
+                <span class="bg-white rounded-lg p-1">🧪</span> QuimiMaster 9.0
+            </h1>
+            <nav class="flex bg-indigo-800/50 p-1 rounded-xl">
+                <button onclick="showTab('study')" class="nav-btn px-6 py-2 rounded-lg font-semibold hover:bg-indigo-600 transition active-nav">Estudio</button>
+                <button onclick="showTab('game')" class="nav-btn px-6 py-2 rounded-lg font-semibold hover:bg-indigo-600 transition">Juegos</button>
+                <button onclick="showTab('quiz')" class="nav-btn px-6 py-2 rounded-lg font-semibold hover:bg-indigo-600 transition">Simulacro</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <!-- ZONA DE ESTUDIO -->
+        <section id="study" class="tab-content active">
+            <div class="mb-10 text-center">
+                <h2 class="text-4xl font-bold text-slate-800 mb-2">Biblioteca de Compuestos</h2>
+                <p class="text-slate-500 text-lg">Guía rápida de funciones químicas para el grado noveno.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Óxidos -->
+                <div class="bg-white p-6 rounded-3xl shadow-sm border-t-8 border-blue-500 card-chem">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl">☁️</span>
+                        <h3 class="text-2xl font-bold text-blue-700">Óxidos</h3>
+                    </div>
+                    <p class="text-slate-600 mb-4">Unión de un elemento con el oxígeno.</p>
+                    <div class="space-y-3">
+                        <div class="bg-blue-50 p-3 rounded-xl border border-blue-100 font-medium">CO<sub>2</sub>: Dióxido de carbono</div>
+                        <div class="bg-blue-50 p-3 rounded-xl border border-blue-100 font-medium">Al<sub>2</sub>O<sub>3</sub>: Óxido de aluminio</div>
+                    </div>
+                </div>
+
+                <!-- Hidróxidos -->
+                <div class="bg-white p-6 rounded-3xl shadow-sm border-t-8 border-green-500 card-chem">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl">🧼</span>
+                        <h3 class="text-2xl font-bold text-green-700">Hidróxidos</h3>
+                    </div>
+                    <p class="text-slate-600 mb-4">Bases formadas por un metal y el grupo (OH)⁻.</p>
+                    <div class="space-y-3">
+                        <div class="bg-green-50 p-3 rounded-xl border border-green-100 font-medium">NaOH: Hidróxido de sodio</div>
+                        <div class="bg-green-50 p-3 rounded-xl border border-green-100 font-medium">Fe(OH)<sub>3</sub>: Hidróxido férrico</div>
+                    </div>
+                </div>
+
+                <!-- Ácidos -->
+                <div class="bg-white p-6 rounded-3xl shadow-sm border-t-8 border-red-500 card-chem">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl">🍋</span>
+                        <h3 class="text-2xl font-bold text-red-700">Ácidos</h3>
+                    </div>
+                    <p class="text-slate-600 mb-4">Liberan iones H⁺. Pueden ser Binarios o Ternarios.</p>
+                    <div class="space-y-3">
+                        <div class="bg-red-50 p-3 rounded-xl border border-red-100 font-medium">HCl: Ácido clorhídrico</div>
+                        <div class="bg-red-50 p-3 rounded-xl border border-red-100 font-medium">H<sub>2</sub>SO<sub>4</sub>: Ácido sulfúrico</div>
+                    </div>
+                </div>
+
+                <!-- Sales -->
+                <div class="bg-white p-6 rounded-3xl shadow-sm border-t-8 border-purple-500 card-chem">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl">🧂</span>
+                        <h3 class="text-2xl font-bold text-purple-700">Sales</h3>
+                    </div>
+                    <p class="text-slate-600 mb-4">Producto de la reacción entre un ácido y una base.</p>
+                    <div class="space-y-3">
+                        <div class="bg-purple-50 p-3 rounded-xl border border-purple-100 font-medium">NaCl: Sal de mesa</div>
+                        <div class="bg-purple-50 p-3 rounded-xl border border-purple-100 font-medium">CaCO<sub>3</sub>: Caliza</div>
+                    </div>
+                </div>
+
+                <!-- Hidruros -->
+                <div class="bg-white p-6 rounded-3xl shadow-sm border-t-8 border-orange-500 card-chem">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl">🔥</span>
+                        <h3 class="text-2xl font-bold text-orange-700">Hidruros</h3>
+                    </div>
+                    <p class="text-slate-600 mb-4">Compuestos binarios con hidrógeno.</p>
+                    <div class="space-y-3">
+                        <div class="bg-orange-50 p-3 rounded-xl border border-orange-100 font-medium">LiH: Hidruro de litio</div>
+                        <div class="bg-orange-50 p-3 rounded-xl border border-orange-100 font-medium">CH<sub>4</sub>: Metano</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ZONA DE JUEGOS -->
+        <section id="game" class="tab-content">
+            <div class="max-w-2xl mx-auto bg-white p-10 rounded-[2.5rem] shadow-2xl text-center border border-slate-100">
+                <div id="game-intro">
+                    <h2 class="text-4xl font-black text-indigo-900 mb-4 tracking-tight">Clasificación Veloz</h2>
+                    <p class="text-slate-500 text-lg mb-8 leading-relaxed">
+                        Identifica la función química lo más rápido posible. <br>
+                        <span class="text-red-500 font-bold">¡Los errores te quitan tiempo!</span>
+                    </p>
+                    <button onclick="startGame()" class="group bg-indigo-600 hover:bg-indigo-700 text-white px-10 py-5 rounded-2xl font-bold text-xl shadow-lg hover:shadow-indigo-200 transition-all flex items-center gap-3 mx-auto">
+                        🚀 ¡EMPEZAR RETO!
+                    </button>
+                </div>
+
+                <div id="game-area" class="hidden">
+                    <div class="flex justify-between items-center mb-10 bg-slate-50 p-4 rounded-2xl">
+                        <div class="flex flex-col items-start">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Tiempo</span>
+                            <span class="text-2xl font-black text-orange-500"><span id="timer">30</span>s</span>
+                        </div>
+                        <div class="flex flex-col items-end">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Puntaje</span>
+                            <span class="text-2xl font-black text-green-600"><span id="score">0</span></span>
+                        </div>
+                    </div>
+                    
+                    <div id="formula-display" class="text-7xl font-black text-indigo-800 my-16 tracking-widest drop-shadow-sm min-h-[100px] flex items-center justify-center">
+                        ---
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <button onclick="checkAnswer('Oxido')" class="p-6 bg-blue-600 text-white rounded-2xl font-bold text-lg hover:scale-105 active:scale-95 transition-transform shadow-lg">ÓXIDO</button>
+                        <button onclick="checkAnswer('Acido')" class="p-6 bg-red-600 text-white rounded-2xl font-bold text-lg hover:scale-105 active:scale-95 transition-transform shadow-lg">ÁCIDO</button>
+                        <button onclick="checkAnswer('Hidroxido')" class="p-6 bg-green-600 text-white rounded-2xl font-bold text-lg hover:scale-105 active:scale-95 transition-transform shadow-lg">HIDRÓXIDO</button>
+                        <button onclick="checkAnswer('Otros')" class="p-6 bg-amber-600 text-white rounded-2xl font-bold text-lg hover:scale-105 active:scale-95 transition-transform shadow-lg">SAL / OTROS</button>
+                    </div>
+                </div>
+
+                <div id="game-over" class="hidden animate-pop">
+                    <h3 class="text-5xl font-black text-indigo-900 mb-2">¡Tiempo! 🏁</h3>
+                    <p class="text-2xl text-slate-500 mb-10">Tu puntaje final es: <span id="final-score" class="text-indigo-600 font-black">0</span></p>
+                    <button onclick="startGame()" class="bg-indigo-600 text-white px-10 py-4 rounded-2xl font-bold text-lg hover:bg-indigo-700 transition">Jugar de nuevo</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIZ TIPO ICFES -->
+        <section id="quiz" class="tab-content">
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-xl border border-slate-100">
+                    <div id="quiz-container">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center font-bold text-xl" id="q-number">1</div>
+                            <h3 class="text-2xl font-bold text-slate-800">Simulacro ICFES</h3>
+                        </div>
+                        
+                        <p id="question-text" class="text-xl text-slate-700 leading-relaxed mb-10 font-medium">
+                            Cargando pregunta...
+                        </p>
+
+                        <div id="options-container" class="grid grid-cols-1 gap-4">
+                            <!-- Opciones -->
+                        </div>
+                    </div>
+
+                    <div id="quiz-result" class="hidden text-center py-10 animate-pop">
+                        <div class="text-7xl mb-6">🎯</div>
+                        <h2 class="text-4xl font-black text-slate-800 mb-4">¡Resultado!</h2>
+                        <div class="text-6xl font-black text-indigo-600 mb-10" id="quiz-score-val">0/5</div>
+                        <button onclick="resetQuiz()" class="bg-indigo-600 text-white px-12 py-5 rounded-2xl font-bold text-xl hover:bg-indigo-700 transition shadow-lg">Reiniciar simulacro</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Navegación de pestañas
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            // Estilo visual del nav
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('bg-indigo-600', 'shadow-inner'));
+            event.currentTarget.classList.add('bg-indigo-600', 'shadow-inner');
+            
+            if(tabId !== 'game') clearInterval(timer);
+        }
+
+        // Lógica del Juego (36 compuestos)
+        let score = 0;
+        let timer;
+        let timeLeft = 30;
+        
+        const compounds = [
+            { f: 'Li₂O', t: 'Oxido' }, { f: 'N₂O₅', t: 'Oxido' }, { f: 'SO₃', t: 'Oxido' }, { f: 'PbO₂', t: 'Oxido' }, { f: 'K₂O', t: 'Oxido' }, { f: 'Cl₂O₇', t: 'Oxido' },
+            { f: 'H₂CO₃', t: 'Acido' }, { f: 'HF', t: 'Acido' }, { f: 'HNO₂', t: 'Acido' }, { f: 'HMnO₄', t: 'Acido' }, { f: 'H₂S', t: 'Acido' }, { f: 'HClO₄', t: 'Acido' },
+            { f: 'Ba(OH)₂', t: 'Hidroxido' }, { f: 'Al(OH)₃', t: 'Hidroxido' }, { f: 'Cu(OH)₂', t: 'Hidroxido' }, { f: 'LiOH', t: 'Hidroxido' }, { f: 'Fe(OH)₂', t: 'Hidroxido' }, { f: 'Ca(OH)₂', t: 'Hidroxido' },
+            { f: 'KI', t: 'Otros' }, { f: 'FeS', t: 'Otros' }, { f: 'Na₂SO₄', t: 'Otros' }, { f: 'KMnO₄', t: 'Otros' }, { f: 'NH₄Cl', t: 'Otros' }, { f: 'CuCl₂', t: 'Otros' },
+            { f: 'KH', t: 'Otros' }, { f: 'CH₄', t: 'Otros' }, { f: 'SiH₄', t: 'Otros' }, { f: 'Ca₃(PO₄)₂', t: 'Otros' }, { f: 'AgNO₃', t: 'Otros' }, { f: 'NaHCO₃', t: 'Otros' },
+            { f: 'MgO', t: 'Oxido' }, { f: 'HIO₃', t: 'Acido' }, { f: 'Sr(OH)₂', t: 'Hidroxido' }, { f: 'SnO', t: 'Oxido' }, { f: 'HClO', t: 'Acido' }, { f: 'Au(OH)₃', t: 'Hidroxido' }
+        ];
+
+        let currentCompound;
+
+        function startGame() {
+            score = 0;
+            timeLeft = 30;
+            document.getElementById('score').innerText = score;
+            document.getElementById('timer').innerText = timeLeft;
+            document.getElementById('game-intro').classList.add('hidden');
+            document.getElementById('game-over').classList.add('hidden');
+            document.getElementById('game-area').classList.remove('hidden');
+            
+            nextFormula();
+            
+            clearInterval(timer);
+            timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').innerText = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function nextFormula() {
+            const display = document.getElementById('formula-display');
+            display.classList.remove('animate-pop');
+            void display.offsetWidth; // Reflow
+            currentCompound = compounds[Math.floor(Math.random() * compounds.length)];
+            
+            // Formatear fórmula con subíndices para el juego
+            let formatted = currentCompound.f.replace(/([0-9]+)/g, '<sub>$1</sub>');
+            display.innerHTML = formatted;
+            display.classList.add('animate-pop');
+        }
+
+        function checkAnswer(type) {
+            if (type === currentCompound.t) {
+                score += 100;
+                document.getElementById('score').innerText = score;
+                triggerFlash('bg-green-400/20');
+            } else {
+                timeLeft = Math.max(0, timeLeft - 2);
+                document.getElementById('timer').innerText = timeLeft;
+                triggerFlash('bg-red-400/20');
+            }
+            nextFormula();
+        }
+
+        function triggerFlash(colorClass) {
+            const overlay = document.createElement('div');
+            overlay.className = `fixed inset-0 ${colorClass} z-[60] pointer-events-none transition-opacity duration-300`;
+            document.body.appendChild(overlay);
+            setTimeout(() => overlay.remove(), 200);
+        }
+
+        function endGame() {
+            document.getElementById('game-area').classList.add('hidden');
+            document.getElementById('game-over').classList.remove('hidden');
+            document.getElementById('final-score').innerText = score;
+        }
+
+        // Lógica de Quiz ICFES
+        const quizData = [
+            {
+                q: "Un estudiante analiza una sustancia desconocida y observa que tiene sabor amargo, se siente jabonosa al tacto y cambia el papel tornasol a color azul. De acuerdo con estas características, el compuesto probablemente pertenece a la función:",
+                o: ["Óxido ácido", "Hidruro", "Hidróxido", "Ácido hidrácido"],
+                a: 2
+            },
+            {
+                q: "El dióxido de carbono (CO₂) es un gas fundamental en el proceso de fotosíntesis. Químicamente, se clasifica como un óxido ácido porque:",
+                o: ["Se forma por la unión de un metal y oxígeno", "Es un compuesto gaseoso inflamable", "Al reaccionar con agua produce un ácido", "Contiene hidrógeno en su molécula"],
+                a: 2
+            },
+            {
+                q: "La reacción entre el ácido clorhídrico (HCl) e hidróxido de sodio (NaOH) produce cloruro de sodio (NaCl) y agua. El NaCl se clasifica como:",
+                o: ["Óxido básico", "Sal haloidea", "Sal oxisal", "Hidruro metálico"],
+                a: 1
+            },
+            {
+                q: "Si en un laboratorio se desea obtener el compuesto Mg(OH)₂, el procedimiento más adecuado sería hacer reaccionar:",
+                o: ["Magnesio metálico con hidrógeno", "Óxido de magnesio con agua", "Magnesio con cloro", "Ácido sulfúrico con magnesio"],
+                a: 1
+            },
+            {
+                q: "El estado de oxidación del azufre en el ácido sulfúrico (H₂SO₄) es:",
+                o: ["+2", "+4", "+6", "-2"],
+                a: 2
+            }
+        ];
+
+        let currentQ = 0;
+        let quizScore = 0;
+
+        function loadQuestion() {
+            const data = quizData[currentQ];
+            document.getElementById('q-number').innerText = currentQ + 1;
+            document.getElementById('question-text').innerText = data.q;
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            data.o.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = "group w-full text-left p-5 rounded-2xl border-2 border-slate-100 hover:border-indigo-500 hover:bg-indigo-50 transition-all flex items-center btn-option";
+                btn.innerHTML = `
+                    <span class="w-10 h-10 bg-slate-100 group-hover:bg-indigo-500 group-hover:text-white rounded-xl flex items-center justify-center font-bold mr-5 transition-colors">${String.fromCharCode(65 + index)}</span>
+                    <span class="text-lg font-medium text-slate-700">${opt}</span>
+                `;
+                btn.onclick = () => handleQuizAnswer(index);
+                container.appendChild(btn);
+            });
+        }
+
+        function handleQuizAnswer(idx) {
+            if (idx === quizData[currentQ].a) quizScore++;
+            currentQ++;
+            if (currentQ < quizData.length) {
+                loadQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('quiz-score-val').innerText = `${quizScore} / ${quizData.length}`;
+        }
+
+        function resetQuiz() {
+            currentQ = 0;
+            quizScore = 0;
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            loadQuestion();
+        }
+
+        // Inicialización
+        window.onload = loadQuestion;
+    </script>
+</body>
+</html>
